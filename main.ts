@@ -6,7 +6,7 @@
 //     per-order size cap allows a real position (real SOL reserve >= 40 SOL), must have real
 //     accumulation (many distinct buyers and buy-dominated flow over the recent slot window), and must
 //     show positive, non-parabolic price strength.
-//   - A first buy is sized in (0.25 SOL); one add-on is allowed only while the position is in profit and
+//   - A first buy is sized in (0.15 SOL); one add-on is allowed only while the position is in profit and
 //     the signal still holds. Every position carries a hard stop, a trailing stop, a take-profit and
 //     a time stop and a flow-reversal exit. Per-coin, total-exposure and total-open-position caps apply, plus an equity
 //     drawdown breaker that freezes new buys.
@@ -35,21 +35,21 @@ const CFG = {
   minTrades: 15,
   windowSlots: 60,
   minBuyers: 25,
-  minBuyRatio: 0.85,
+  minBuyRatio: 0.95,
   momSlots: 12,
   minMom: 0.02,
-  maxMom: 0.50,
+  maxMom: 0.30,
   // ---- sizing (lamports)
-  firstLamports: 250_000_000n,
-  addLamports: 200_000_000n,
-  maxPerCoinLamports: 600_000_000n,
+  firstLamports: 150_000_000n,
+  addLamports: 100_000_000n,
+  maxPerCoinLamports: 350_000_000n,
   maxAdds: 1,
   addTriggerBps: 600,
   maxAddsBps: 4000,
-  maxDeployedLamports: 2_500_000_000n,
+  maxDeployedLamports: 1_200_000_000n,
   // ---- exits (bps of price)
-  hardStopBps: 900,
-  trailBps: 700,
+  hardStopBps: 1400,
+  trailBps: 1100,
   trailStartBps: 400,
   flowExitRatio: 0.35,
   flowExitMinSells: 8,
